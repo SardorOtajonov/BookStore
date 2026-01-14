@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+     th:fragment="navbar(showBack, backUrl)">
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            📚 BookStore
+        </a>
+
+        <div class="ms-auto d-flex gap-2 align-items-center">
+            <!-- HOME -->
+            <a th:href="@{/}" class="btn btn-outline-light btn-sm">
+                🏠 Home
+            </a>
+
+            <!-- USER -->
+            <a th:if="${#authorization.expression('hasRole(''USER'')')}"
+               th:href="@{/user}"
+               class="btn btn-outline-light btn-sm">
+                👤 User
+            </a>
+
+            <!-- ADMIN -->
+            <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+               th:href="@{/admin}"
+               class="btn btn-outline-warning btn-sm">
+                👑 Admin
+            </a>
+
+            <!-- LOGOUT -->
+            <form th:if="${#authorization.expression('isAuthenticated()')}"
+                  th:action="@{/logout}"
+                  method="post"
+                  class="mb-0">
+                <button class="btn btn-outline-danger btn-sm">
+                    🚪 Logout
+                </button>
+            </form>
+
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>
+
